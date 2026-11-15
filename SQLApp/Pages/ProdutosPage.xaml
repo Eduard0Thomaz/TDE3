@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SQLApp.ProdutosPage" Title="Produtos">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Entry x:Name="entNome" Placeholder="Nome do produto" MaxLength="50" />
+            <Entry x:Name="entTipo" Placeholder="Tipo" MaxLength="50" />
+            <Entry x:Name="entPreco" Placeholder="Preço (ex: 19.90)" Keyboard="Numeric" />
+            <Entry x:Name="entEstoque" Placeholder="Quantidade em estoque" Keyboard="Numeric" />
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button Grid.Column="0" Text="Salvar" Clicked="OnSalvar" />
+                <Button Grid.Column="1" Text="Excluir" Clicked="OnExcluir" />
+                <Button Grid.Column="2" Text="Limpar" Clicked="OnLimpar" />
+            </Grid>
+            <Label Text="Toque em um produto para editar ou excluir:" />
+            <CollectionView x:Name="lstProdutos" SelectionMode="Single" SelectionChanged="OnSelecionou" HeightRequest="320">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding Resumo}" Padding="8" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

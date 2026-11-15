@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SQLApp.ClientesPage" Title="Clientes">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+            <Entry x:Name="entNome" Placeholder="Nome" MaxLength="50" />
+            <Entry x:Name="entRg" Placeholder="RG (só números)" Keyboard="Numeric" MaxLength="10" />
+            <Entry x:Name="entTel" Placeholder="Telefone" Keyboard="Telephone" MaxLength="14" />
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button Grid.Column="0" Text="Salvar" Clicked="OnSalvar" />
+                <Button Grid.Column="1" Text="Excluir" Clicked="OnExcluir" />
+                <Button Grid.Column="2" Text="Limpar" Clicked="OnLimpar" />
+            </Grid>
+            <Label Text="Toque em um cliente para editar ou excluir:" />
+            <CollectionView x:Name="lstClientes" SelectionMode="Single" SelectionChanged="OnSelecionou" HeightRequest="350">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding Resumo}" Padding="8" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

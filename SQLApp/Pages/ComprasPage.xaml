@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="SQLApp.ComprasPage" Title="Compras">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="8">
+
+            <!-- ====== COMPRA ====== -->
+            <Label Text="Compra" FontSize="20" />
+            <Picker x:Name="pckCliente" Title="Selecione o cliente" ItemDisplayBinding="{Binding Nome}" />
+            <DatePicker x:Name="dpData" />
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <Button Grid.Column="0" Text="Salvar" Clicked="OnSalvarCompra" />
+                <Button Grid.Column="1" Text="Excluir" Clicked="OnExcluirCompra" />
+                <Button Grid.Column="2" Text="Nova" Clicked="OnNovaCompra" />
+            </Grid>
+            <Label Text="Toque em uma compra para ver/editar os itens:" />
+            <CollectionView x:Name="lstCompras" SelectionMode="Single" SelectionChanged="OnSelecionouCompra" HeightRequest="150">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate><Label Text="{Binding Resumo}" Padding="6" /></DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- ====== ITENS (só aparece com uma compra selecionada) ====== -->
+            <VerticalStackLayout x:Name="areaItens" IsVisible="False" Spacing="8">
+                <Label Text="Itens da compra" FontSize="20" />
+                <Label x:Name="lblTotal" FontAttributes="Bold" />
+                <Picker x:Name="pckProduto" Title="Selecione o produto" ItemDisplayBinding="{Binding NomeProduto}" />
+                <Entry x:Name="entQtd" Placeholder="Quantidade" Keyboard="Numeric" />
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <Button Grid.Column="0" Text="Salvar item" Clicked="OnSalvarItem" />
+                    <Button Grid.Column="1" Text="Excluir item" Clicked="OnExcluirItem" />
+                    <Button Grid.Column="2" Text="Limpar" Clicked="OnLimparItem" />
+                </Grid>
+                <CollectionView x:Name="lstItens" SelectionMode="Single" SelectionChanged="OnSelecionouItem" HeightRequest="150">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate><Label Text="{Binding Resumo}" Padding="6" /></DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
